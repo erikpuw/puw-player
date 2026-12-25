@@ -48,13 +48,17 @@ Puw Player phát nhạc có sẵn trên máy bạn. Không stream, không tài k
 
 ## Cài và chạy
 
-Cần Windows 10 hoặc 11 và [Rust](https://rustup.rs) 1.92 trở lên.
+Cần Windows 10 hoặc 11 (64-bit). Chạy `puw-player-setup-v…-x64.exe`, chọn ngôn ngữ ở góc trên bên phải rồi bấm **Cài đặt**. Lần mở đầu tiên app dùng luôn ngôn ngữ đó. Muốn gỡ thì vào Settings → Apps của Windows; thư viện và cài đặt của bạn được giữ lại.
 
-```bash
-cargo build --release
+Để tự build, cài [Rust](https://rustup.rs) 1.92 trở lên rồi chạy:
+
+```powershell
+.\scripts\package.ps1
 ```
 
-File chạy là `target/release/puw-player.exe`. Lần đầu thư viện trống, thêm nhạc bằng nút **+** ở góc trên. Dữ liệu nằm trong `%APPDATA%\puw-player\library.db`.
+Bộ cài nằm trong thư mục `dist`. Nếu chỉ cần app, chạy `cargo build --release`.
+
+Lần đầu thư viện trống, thêm nhạc bằng nút **+** ở góc trên. Dữ liệu nằm trong `%APPDATA%\puw-player\library.db`.
 
 File exe chưa có chữ ký số, nên ngoài nguồn chính chủ ở đầu trang không có cách nào khác xác nhận file là của tác giả. Windows SmartScreen hoặc antivirus có thể cảnh báo. Nếu tải file zip, bấm chuột phải, chọn Properties, tick **Unblock** rồi mới giải nén.
 

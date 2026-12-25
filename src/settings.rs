@@ -58,7 +58,10 @@ pub fn load(conn: &Connection) -> Result<Settings, String> {
             Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
         })
         .map_err(|e| e.to_string())?;
-    let mut settings = Settings::default();
+    let mut settings = Settings {
+        language: Language::installed(),
+        ..Settings::default()
+    };
     for row in rows {
         let (key, value) = row.map_err(|e| e.to_string())?;
         match key.as_str() {

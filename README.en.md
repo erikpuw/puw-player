@@ -46,15 +46,19 @@ The screenshots use a self-made demo library (song names, artists, artwork and l
 | MP3 | Tags are read, playback not fully tested yet. |
 | WMA, APE, DSD, Opus, HE-AAC | Not supported. |
 
-## Build and run
+## Install and run
 
-Needs Windows 10 or 11 and [Rust](https://rustup.rs) 1.92 or newer.
+Needs Windows 10 or 11 (64-bit). Run `puw-player-setup-v…-x64.exe`, pick a language in the top right corner and click **Install**. The app opens in that language the first time. To uninstall, go to Settings → Apps in Windows; your library and settings are kept.
 
-```bash
-cargo build --release
+To build it yourself, install [Rust](https://rustup.rs) 1.92 or newer and run:
+
+```powershell
+.\scripts\package.ps1
 ```
 
-The app is `target/release/puw-player.exe`. The library starts empty, add music with the **+** button at the top. Data lives in `%APPDATA%\puw-player\library.db`.
+The installer lands in the `dist` folder. For the app alone, run `cargo build --release`.
+
+The library starts empty, add music with the **+** button at the top. Data lives in `%APPDATA%\puw-player\library.db`.
 
 The exe is not code-signed, so nothing but the official source at the top of this page confirms a file is the author's. Windows SmartScreen or antivirus may warn. If you download the zip, right-click it, open Properties, tick **Unblock**, then extract.
 

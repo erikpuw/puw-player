@@ -1,6 +1,13 @@
+[workspace]
+members = [".", "installer"]
+default-members = ["."]
+
+[workspace.package]
+version = "1.0.7"
+
 [package]
 name = "puw-player"
-version = "1.0.7"
+version.workspace = true
 edition = "2024"
 rust-version = "1.92"
 description = "Trình nghe nhạc offline cho Windows"
