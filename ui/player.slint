@@ -40,6 +40,10 @@ export global I18n {
     in property <[string]> names;
     in property <[string]> fonts;
     pure callback translate(int, string, string) -> string;
+    pure callback uses-latin-font(string) -> bool;
+    pure public function font-for(text: string) -> string {
+        return self.uses-latin-font(text) ? self.fonts[0] : self.fonts[self.language];
+    }
     pure public function t(vi: string, eng: string) -> string {
         return self.language == 0 ? vi : (self.language == 1 ? eng : self.translate(self.language, vi, eng));
     }
@@ -535,6 +539,7 @@ component SearchBox inherits Rectangle {
         height: parent.height;
         vertical-alignment: center;
         text <=> root.text;
+        font-family: I18n.font-for(self.text);
         color: Theme.text;
         font-size: 13px;
         single-line: true;
@@ -610,6 +615,7 @@ component TrackListItem inherits Rectangle {
         width: parent.width - 66px - 74px;
         height: 22px;
         text: root.title;
+        font-family: I18n.font-for(self.text);
         color: root.missing ? Theme.muted : Theme.text;
         font-size: 15px;
         font-weight: 600;
@@ -622,6 +628,7 @@ component TrackListItem inherits Rectangle {
         width: parent.width - 66px - 74px;
         height: 18px;
         text: root.missing ? I18n.t("Không tìm thấy tệp", "File not found") : root.artist;
+        font-family: I18n.font-for(self.text);
         color: Theme.muted;
         font-size: 13px;
         vertical-alignment: center;
@@ -732,6 +739,7 @@ component PlaylistListItem inherits Rectangle {
         width: parent.width - 68px;
         height: 22px;
         text: root.name;
+        font-family: I18n.font-for(self.text);
         color: Theme.text;
         font-size: 15px;
         vertical-alignment: center;
@@ -1173,6 +1181,7 @@ export component AppWindow inherits Window {
                             spacing: 4px;
                             Text {
                                 text: root.now-title;
+                                font-family: I18n.font-for(self.text);
                                 color: Theme.text;
                                 font-size: 25px;
                                 font-weight: 700;
@@ -1181,6 +1190,7 @@ export component AppWindow inherits Window {
                             }
                             Text {
                                 text: root.now-artist;
+                                font-family: I18n.font-for(self.text);
                                 color: Theme.muted;
                                 font-size: 15px;
                                 horizontal-alignment: center;
@@ -1640,6 +1650,7 @@ export component AppWindow inherits Window {
                                         spacing: 0;
                                         Text {
                                             text: root.current-playlist-name;
+                                            font-family: I18n.font-for(self.text);
                                             color: Theme.text;
                                             font-size: 17px;
                                             font-weight: 600;
@@ -1852,6 +1863,7 @@ export component AppWindow inherits Window {
                                             width: parent.width - 16px;
                                             height: parent.height;
                                             text: line.text;
+                                            font-family: I18n.font-for(self.text);
                                             color: line.active ? Theme.accent : (parent.dist == 1 ? Theme.text : Theme.muted);
                                             opacity: line.active ? 1.0 : (root.active-lyric < 0 ? 0.85 : (parent.dist == 1 ? 0.78 : (parent.dist == 2 ? 0.52 : 0.32)));
                                             font-size: line.active ? 18px : 14px;
@@ -2392,6 +2404,7 @@ export component AppWindow inherits Window {
                         border-width: 1px;
                         border-color: name-input.has-focus ? Theme.accent : Theme.line;
                         name-input := TextInput {
+                            font-family: I18n.font-for(self.text);
                             x: 12px;
                             width: parent.width - 24px;
                             height: parent.height;

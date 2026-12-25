@@ -15,6 +15,15 @@ pub fn tr<'a>(vi: &'a str, en: &'a str) -> &'a str {
     translate(language(), vi, en)
 }
 
+pub fn uses_latin_font(text: &str) -> bool {
+    let vietnamese =
+        |c| matches!(c, '\u{100}'..='\u{24f}' | '\u{300}'..='\u{36f}' | '\u{1e00}'..='\u{1eff}');
+    text.chars().any(vietnamese)
+        || text
+            .chars()
+            .all(|c| matches!(c, '\0'..='\u{ff}' | '\u{2000}'..='\u{206f}'))
+}
+
 pub fn translate<'a>(language: Language, vi: &'a str, en: &'a str) -> &'a str {
     let column = match language {
         Language::Vietnamese => return vi,

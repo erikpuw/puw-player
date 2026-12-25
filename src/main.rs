@@ -99,6 +99,7 @@ fn main() -> Result<(), slint::PlatformError> {
             .unwrap_or_default();
         i18n::translate(language, &vi, &en).into()
     });
+    i18n.on_uses_latin_font(|text| i18n::uses_latin_font(&text));
     i18n.set_names(ModelRc::from(Rc::new(VecModel::from_iter(
         Language::ALL.map(|language| language.native_name().into()),
     ))));

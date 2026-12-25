@@ -150,3 +150,21 @@ fn removing_from_queue_keeps_the_current_song_in_place() {
     assert_eq!(q.ids(), &[2]);
     assert_eq!(q.current(), Some(2));
 }
+
+#[test]
+fn latin_text_leaves_the_language_font() {
+    for text in [
+        "Cát Trắng Chậm",
+        "Hồ Giăng",
+        "Mưa",
+        "Tra\u{306}ng",
+        "Hiên Nhà",
+        "Playlist",
+        "Mưa 曲",
+    ] {
+        assert!(i18n::uses_latin_font(text), "{text}");
+    }
+    for text in ["曲を検索", "내 음악", "เพลง", "Love 曲"] {
+        assert!(!i18n::uses_latin_font(text), "{text}");
+    }
+}
