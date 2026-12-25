@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 
 use puw_player::artwork;
-use puw_player::i18n::{self, tr};
+use puw_player::i18n::{self, Language, tr};
 use puw_player::library::{Library, Playlist, Track};
 use puw_player::lyrics::{LyricLine, LyricsRequest, LyricsResolver, ResolvedLyrics, active_line};
 use puw_player::playback::{PlaybackCommand, PlaybackState, Player, read_tags};
@@ -91,6 +91,20 @@ struct AppState {
 
 fn main() -> Result<(), slint::PlatformError> {
     let ui = AppWindow::new()?;
+    let i18n = ui.global::<I18n>();
+    i18n.on_translate(|language, vi, en| {
+        let language = Language::ALL
+            .get(language as usize)
+            .copied()
+            .unwrap_or_default();
+        i18n::translate(language, &vi, &en).into()
+    });
+    i18n.set_names(ModelRc::from(Rc::new(VecModel::from_iter(
+        Language::ALL.map(|language| language.native_name().into()),
+    ))));
+    i18n.set_fonts(ModelRc::from(Rc::new(VecModel::from_iter(
+        Language::ALL.map(|language| language.font_family().into()),
+    ))));
     ui.set_app_version(env!("CARGO_PKG_VERSION").into());
     let db_path = data_dir().join("library.db");
     let library = match Library::open(&db_path) {
@@ -163,7 +177,7 @@ fn main() -> Result<(), slint::PlatformError> {
     {
         let mut s = state.borrow_mut();
         s.settings = s.library.settings().unwrap_or_default();
-        set_language(&ui, s.settings.english);
+        set_language(&ui, s.settings.language);
         ui.set_lyrics_online(s.settings.lyrics_online);
         ui.set_theme_mode(match s.settings.theme {
             AppTheme::System => 0,
@@ -479,13 +493,16 @@ fn wire(ui: &AppWindow, state: &Rc<RefCell<AppState>>) {
 
     let weak = handle.clone();
     let state_rc = state.clone();
-    ui.on_set_language(move |english| {
+    ui.on_set_language(move |index| {
+        let Some(&language) = Language::ALL.get(index as usize) else {
+            return;
+        };
         let Some(ui) = weak.upgrade() else { return };
         let mut s = state_rc.borrow_mut();
-        s.settings.english = english;
+        s.settings.language = language;
         let settings = s.settings.clone();
         let _ = s.library.save_settings(&settings);
-        set_language(&ui, english);
+        set_language(&ui, language);
         refresh_library(&ui, &mut s);
         refresh_playlists(&ui, &mut s);
         refresh_playlist_tracks(&ui, &mut s);
@@ -1498,9 +1515,9 @@ fn device_label(player: &Player) -> String {
         .replace("{ch}", &channels.to_string())
 }
 
-fn set_language(ui: &AppWindow, english: bool) {
-    i18n::set_english(english);
-    ui.global::<I18n>().set_en(english);
+fn set_language(ui: &AppWindow, language: Language) {
+    i18n::set_language(language);
+    ui.global::<I18n>().set_language(language as i32);
 }
 
 fn track_count(count: impl std::fmt::Display) -> String {

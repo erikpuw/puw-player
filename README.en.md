@@ -18,7 +18,7 @@ Puw Player plays music that is already on your computer. No streaming, no accoun
 - **Quality:** a Hi-Res Lossless, Lossless or bitrate badge sits next to the song details.
 - **Lyrics:** taken from a `.lrc` file next to the song, saved lyrics, or LRCLIB if you turn it on. Lines follow the music, click one to seek, and each song has a ±0.5 s offset.
 - **Windows:** shows in the Windows media flyout and answers media keys. "Now playing" readers such as PUW Notch can see the song and the shuffle and repeat state, and can control them back.
-- **Interface:** system, light or dark theme, Vietnamese or English.
+- **Interface:** system, light or dark theme. Six languages, switched in Settings: Tiếng Việt, English, 简体中文, 한국어, 日本語, ไทย.
 - **Shortcuts:** `Space` play or pause, `←` `→` seek, `↑` `↓` volume, `Esc` close the open panel.
 
 ## Screenshots

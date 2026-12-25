@@ -1,6 +1,6 @@
 use puw_player::{
     artwork::fit_cover,
-    i18n,
+    i18n::{self, Language},
     lyrics::{active_line, parse_lrc},
     queue::{Queue, RepeatMode},
 };
@@ -82,11 +82,60 @@ fn lyrics_parse_multiple_times_offset_and_malformed_lines() {
 
 #[test]
 fn interface_language_switches_text() {
-    i18n::set_english(false);
-    assert_eq!(i18n::tr("Nhạc", "Music"), "Nhạc");
-    i18n::set_english(true);
-    assert_eq!(i18n::tr("Nhạc", "Music"), "Music");
-    i18n::set_english(false);
+    let saved = ["Lưu", "Save", "保存", "저장", "保存", "บันทึก"];
+    for (language, expected) in Language::ALL.into_iter().zip(saved) {
+        i18n::set_language(language);
+        assert_eq!(i18n::tr("Lưu", "Save"), expected);
+        assert_eq!(Language::from_code(language.code()), language);
+    }
+    i18n::set_language(Language::default());
+    assert_eq!(Language::from_code("xx"), Language::Vietnamese);
+}
+
+fn placeholders(text: &str) -> Vec<&str> {
+    let mut found: Vec<&str> = text
+        .split('{')
+        .skip(1)
+        .filter_map(|part| part.split('}').next())
+        .collect();
+    found.sort();
+    found
+}
+
+fn string_literal(source: &str) -> Option<(&str, &str)> {
+    let rest = source.trim_start().strip_prefix('"')?;
+    rest.split_once('"')
+}
+
+#[test]
+fn every_interface_text_is_translated() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut pairs = 0;
+    for (file, call) in [
+        ("ui/player.slint", "I18n.t("),
+        ("src/library.rs", "tr("),
+        ("src/lyrics.rs", "tr("),
+        ("src/main.rs", "tr("),
+        ("src/media_keys.rs", "tr("),
+        ("src/playback.rs", "tr("),
+    ] {
+        let source = std::fs::read_to_string(root.join(file)).unwrap();
+        for after in source.split(call).skip(1) {
+            let Some((vi, rest)) = string_literal(after) else {
+                continue;
+            };
+            let Some((en, _)) = rest.trim_start().strip_prefix(',').and_then(string_literal) else {
+                continue;
+            };
+            pairs += 1;
+            for language in &Language::ALL[2..] {
+                let text = i18n::translate(*language, vi, en);
+                assert_ne!(text, en, "{file}: missing {} text", language.code());
+                assert_eq!(placeholders(text), placeholders(en), "{file}: {en}");
+            }
+        }
+    }
+    assert!(pairs > 100, "only {pairs} texts were checked");
 }
 
 #[test]

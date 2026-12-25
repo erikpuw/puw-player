@@ -1,4 +1,5 @@
 
+use crate::i18n::Language;
 use crate::queue::RepeatMode;
 use rusqlite::{Connection, params};
 
@@ -31,7 +32,7 @@ impl Theme {
 pub struct Settings {
     pub theme: Theme,
     pub lyrics_online: bool,
-    pub english: bool,
+    pub language: Language,
     pub shuffle: bool,
     pub repeat: RepeatMode,
 }
@@ -41,7 +42,7 @@ impl Default for Settings {
         Self {
             theme: Theme::System,
             lyrics_online: false,
-            english: false,
+            language: Language::default(),
             shuffle: false,
             repeat: RepeatMode::default(),
         }
@@ -63,7 +64,7 @@ pub fn load(conn: &Connection) -> Result<Settings, String> {
         match key.as_str() {
             "theme" => settings.theme = Theme::from_str(&value),
             "lyrics_online" => settings.lyrics_online = value == "1",
-            "language" => settings.english = value == "en",
+            "language" => settings.language = Language::from_code(&value),
             "shuffle" => settings.shuffle = value == "1",
             "repeat" => settings.repeat = repeat_from(&value),
             _ => {}
@@ -105,7 +106,7 @@ pub fn save(conn: &Connection, settings: &Settings) -> Result<(), String> {
         "lyrics_online",
         if settings.lyrics_online { "1" } else { "0" },
     )?;
-    put(conn, "language", if settings.english { "en" } else { "vi" })?;
+    put(conn, "language", settings.language.code())?;
     put(conn, "shuffle", if settings.shuffle { "1" } else { "0" })?;
     put(conn, "repeat", repeat_key(settings.repeat))?;
     Ok(())

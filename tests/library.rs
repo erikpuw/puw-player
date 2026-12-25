@@ -1,3 +1,4 @@
+use puw_player::i18n::Language;
 use puw_player::library::{Library, Track};
 use puw_player::queue::RepeatMode;
 use puw_player::settings::{Settings, Theme};
@@ -70,7 +71,7 @@ fn settings_and_lyric_offset_survive_reopen() {
     lib.save_settings(&Settings {
         theme: Theme::Dark,
         lyrics_online: true,
-        english: true,
+        language: Language::Japanese,
         shuffle: true,
         repeat: RepeatMode::One,
     })
@@ -83,7 +84,7 @@ fn settings_and_lyric_offset_survive_reopen() {
         Settings {
             theme: Theme::Dark,
             lyrics_online: true,
-            english: true,
+            language: Language::Japanese,
             shuffle: true,
             repeat: RepeatMode::One,
         }

@@ -18,7 +18,7 @@ Puw Player phát nhạc có sẵn trên máy bạn. Không stream, không tài k
 - **Chất lượng:** huy hiệu Hi-Res Lossless, Lossless hoặc bitrate hiện ngay cạnh thông số bài.
 - **Lời bài hát:** lấy từ file `.lrc` cạnh bài, lời đã lưu, hoặc LRCLIB nếu bạn bật. Lời chạy theo nhạc, bấm một dòng để tua, chỉnh lệch ±0,5 giây cho từng bài.
 - **Windows:** hiện trong bảng media của Windows, nhận phím media. Các app đọc "đang phát" như PUW Notch thấy được bài hát và trạng thái trộn bài, lặp lại, rồi điều khiển ngược lại được.
-- **Giao diện:** theme hệ thống, sáng hoặc tối, tiếng Việt hoặc English.
+- **Giao diện:** theme hệ thống, sáng hoặc tối. Có sáu ngôn ngữ: Tiếng Việt, English, 简体中文, 한국어, 日本語, ไทย, đổi ngay trong Cài đặt.
 - **Phím tắt:** `Space` phát hoặc tạm dừng, `←` `→` tua, `↑` `↓` âm lượng, `Esc` đóng lớp đang mở.
 
 ## Ảnh chụp
